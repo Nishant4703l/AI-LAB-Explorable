@@ -1,0 +1,17 @@
+/* animations.css — motion layer. Every animation here has a job: guide the eye, or show data moving. */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes flow{to{stroke-dashoffset:-28}}      /* signal travelling along a connection */
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes grow{from{transform:scaleX(0)}}      /* probability bars fill from the left */
+
+main>div>*,.hero>*:not(.mesh){animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.grid>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.card{transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px #31d0ff22}
+.nn line{stroke-dasharray:6 8;animation:flow 1s linear infinite}
+.grad{background-image:linear-gradient(90deg,var(--c),var(--v),var(--c));background-size:200% auto;animation:shimmer 6s linear infinite}
+.hero{position:relative;isolation:isolate}
+.mesh{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75;pointer-events:none}
+.toast{animation:rise .3s both}
+.bar i{transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.prob .bar i{transform-origin:left;animation:grow .5s both}

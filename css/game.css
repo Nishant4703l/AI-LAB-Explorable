@@ -1,0 +1,49 @@
+/* game.css — playful "arcade" skin. Loaded last, so it overrides the colours from style.css. */
+:root{--bg:#2b1a6b;--t:#fff;--m:#efe6ff;--c:#00e5ff;--v:#ff4fd8;--o:#ffb020;--ok:#2ee66b;--bad:#ff4d6d;--r:22px}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes burst{to{transform:translate(var(--dx),calc(var(--dy) + 120px)) rotate(var(--r));opacity:0}}
+
+body{background:linear-gradient(160deg,#5b2bff 0,#ff3fa4 60%,#ffb020 130%) fixed;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:600}
+.top{background:#2b1a6bf2}
+.panel{background:#1f0d5acc;border:3px solid #ffffff4d;border-radius:var(--r);box-shadow:0 6px 0 #0000004d}
+.muted{color:var(--m)}
+h1,h2,h3{font-weight:800}
+.grad{background-image:linear-gradient(90deg,#ffe14d,#00e5ff,#ffe14d);background-size:200% auto}
+
+/* chunky 3D buttons: they press down when clicked */
+.btn,.mini{background:#ffd23f;color:#2b1a6b;border:0;border-bottom:5px solid #d99a00;border-radius:16px;font-weight:800;transition:transform .1s}
+.btn.ghost{background:#fff;border-bottom-color:#b9aee8;color:#2b1a6b}
+.btn:hover,.mini:hover{filter:none;transform:translateY(-2px)}
+.btn:active,.mini:active{transform:translateY(3px);border-bottom-width:2px}
+.opt{background:#fff;color:#2b1a6b;border:0;border-bottom:4px solid #c9bdf5;border-radius:14px;font-weight:700;transition:transform .1s}
+.opt:hover:not(:disabled){filter:none;transform:scale(1.02)}
+.opt:disabled{color:#2b1a6b}
+.opt.on{background:#00e5ff;border-bottom-color:#00a9bd}
+.opt.ok,.opt.ok:disabled{background:#2ee66b;border-bottom-color:#17a84a;color:#06331a;animation:pop .4s}
+.opt.bad,.opt.bad:disabled{background:#ff4d6d;border-bottom-color:#c21f3e;color:#fff;animation:shake .4s}
+.prob .opt{width:96px}
+input[type=text]{background:#fff;color:#2b1a6b;border:0;border-radius:14px;font-weight:700}
+input[type=range]{accent-color:#ffd23f}
+.plot{background:#1a0a4a;border:3px solid #ffffff66;border-radius:18px}
+.chip{background:#ffd23f;color:#2b1a6b;font-weight:800}
+.bar{background:#ffffff33;height:14px}.bar i{background:linear-gradient(90deg,#ffe14d,#2ee66b)}
+.xp{color:#ffe14d}.stats{color:var(--m)}
+.toast{background:#ffd23f;color:#2b1a6b;border:0;font-weight:800;border-radius:16px}
+
+/* level map: big numbered cards with an emoji each */
+a.card{border-radius:26px;transition:transform .2s}
+a.card:hover{transform:translateY(-6px) rotate(-1deg) scale(1.03);box-shadow:0 14px 0 #0003}
+.card .n{background:#ffd23f;color:#2b1a6b;border-radius:99px;padding:2px 12px;display:inline-block}
+.grid>a.card:nth-child(1) h3::before{content:"🤖 "}.grid>a.card:nth-child(2) h3::before{content:"🎯 "}
+.grid>a.card:nth-child(3) h3::before{content:"🕸️ "}.grid>a.card:nth-child(4) h3::before{content:"💬 "}
+.grid>a.card:nth-child(5) h3::before{content:"🏋️ "}.grid>a.card:nth-child(6) h3::before{content:"🔍 "}
+.grid>a.card:nth-child(7) h3::before{content:"⚖️ "}
+.badge.got{border-color:#ffd23f;animation:pop .6s}
+
+.hero .bot{position:absolute;right:0;top:20px;width:120px;animation:bob 2s ease-in-out infinite}
+.bot .pupil{animation:look 4s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translateX(0)}30%{transform:translateX(3px)}70%{transform:translateX(-3px)}}
+@media (max-width:600px){.hero .bot{position:static;display:block;width:90px;margin-top:12px}}
+.confetti{position:fixed;width:9px;height:14px;border-radius:2px;z-index:20;pointer-events:none;animation:burst .85s ease-out forwards}
